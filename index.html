@@ -213,9 +213,8 @@ details[open] article{animation:up .6s var(--ease)}
 <script>
 (()=>{const START=Date.UTC(2027,4,28,8,0),END=Date.UTC(2027,4,29,20,0);
 const z=n=>new Date(n).toISOString().replace(/[-:]|\.\d{3}/g,'');
-document.querySelectorAll('.ical').forEach(a=>a.onclick=e=>{e.preventDefault();
-const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Festival del amor//EN','BEGIN:VEVENT','UID:festival-del-amor-2027@invitation','DTSTAMP:'+z(Date.now()),'DTSTART:'+z(START),'DTEND:'+z(END),'SUMMARY:Festival del amor – Anja & Andrés','LOCATION:Hochkar\\, Austria','DESCRIPTION:Join us at Hochkar on Friday 28 May at 10 am for a weekend of celebration until Saturday 29 May.','END:VEVENT','END:VCALENDAR'].join('\r\n');
-const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));l.download='festival-del-amor.ics';document.body.appendChild(l);l.click();l.remove()})})();
+document.querySelectorAll('.ical').forEach(a=>{const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Festival del amor//EN','BEGIN:VEVENT','UID:festival-del-amor-2027@invitation','DTSTAMP:'+z(Date.now()),'DTSTART:'+z(START),'DTEND:'+z(END),'SUMMARY:Festival del amor – Anja & Andrés','LOCATION:Hochkar\\, Austria','DESCRIPTION:Join us at Hochkar on Friday 28 May at 10 am for a weekend of celebration until Saturday 29 May.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download='festival-del-amor.ics'})})();
 const song=document.querySelector('audio'),buttons=document.querySelectorAll('.music');
 let first=true;
 function play(){first=false;song.play().catch(()=>{song.hidden=false})}
